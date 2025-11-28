@@ -1,0 +1,41 @@
+<div class="dialog-container">
+  <h2>{{ data ? 'Editar Credencial' : 'Nueva Credencial' }}</h2>
+
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline">
+      <mat-label>Tipo de Credencial</mat-label>
+      <mat-select formControlName="type">
+        <mat-option *ngFor="let tipo of tiposCredencial" [value]="tipo.value">
+          {{ tipo.label }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="form.get('type')?.hasError('required')">El tipo es requerido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Organización</mat-label>
+      <input matInput formControlName="organization">
+      <mat-error *ngIf="form.get('organization')?.hasError('required')">La organización es requerida</mat-error>
+      <mat-error *ngIf="form.get('organization')?.hasError('maxlength')">Máximo 60 caracteres</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Credencial Adquirida</mat-label>
+      <input matInput formControlName="acquiredCredential">
+      <mat-error *ngIf="form.get('acquiredCredential')?.hasError('required')">La credencial es requerida</mat-error>
+      <mat-error *ngIf="form.get('acquiredCredential')?.hasError('maxlength')">Máximo 100 caracteres</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Año</mat-label>
+      <input matInput type="number" formControlName="year">
+      <mat-error *ngIf="form.get('year')?.hasError('required')">El año es requerido</mat-error>
+      <mat-error *ngIf="form.get('year')?.hasError('min')">El año debe ser mayor a 1900</mat-error>
+    </mat-form-field>
+  </form>
+
+  <div class="dialog-actions">
+    <button mat-button (click)="cancelar()">Cancelar</button>
+    <button mat-raised-button color="primary" (click)="guardar()">Guardar</button>
+  </div>
+</div>

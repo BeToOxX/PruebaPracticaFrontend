@@ -1,0 +1,12 @@
+<mat-toolbar color="primary">
+  <span class="spacer"></span>
+  <h1>Gestión de Personas</h1>
+  <span class="spacer"></span>
+  <div class="user-section">
+    <span class="username">{{ username }}</span>
+    <button mat-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Cerrar Sesión
+    </button>
+  </div>
+</mat-toolbar>

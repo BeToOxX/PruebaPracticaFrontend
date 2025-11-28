@@ -1,0 +1,131 @@
+<div class="form-container">
+  <h2>{{ modo === 'crear' ? 'Nuevo Maestro' : modo === 'editar' ? 'Editar Maestro' : 'Ver Maestro' }}</h2>
+
+  <form [formGroup]="form">
+    <div class="form-section">
+      <h3>Datos Personales</h3>
+      <mat-form-field appearance="outline" *ngIf="modo !== 'crear'">
+    <mat-label>ID</mat-label>
+    <input matInput formControlName="id" readonly>
+  </mat-form-field>
+      <mat-form-field appearance="outline">
+      <mat-label>NIT</mat-label>
+        <input matInput formControlName="nit" [readonly]="modo !== 'crear'">
+        <mat-error *ngIf="form.get('nit')?.hasError('required')">El NIT es requerido</mat-error>
+        <mat-error *ngIf="form.get('nit')?.hasError('maxlength')">Máximo 10 caracteres</mat-error>
+        <mat-error *ngIf="form.get('nit')?.hasError('nitInvalido')">El NIT no es válido</mat-error>
+    </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre</mat-label>
+        <input matInput formControlName="name">
+        <mat-error *ngIf="form.get('name')?.hasError('required')">El nombre es requerido</mat-error>
+        <mat-error *ngIf="form.get('name')?.hasError('minlength')">Mínimo 3 caracteres</mat-error>
+        <mat-error *ngIf="form.get('name')?.hasError('maxlength')">Máximo 60 caracteres</mat-error>
+        <mat-error *ngIf="form.get('name')?.hasError('pattern')">El nombre solo puede contener letras, espacios y acentos</mat-error>
+    </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Dirección</mat-label>
+        <input matInput formControlName="address">
+        <mat-error *ngIf="form.get('address')?.hasError('maxlength')">Máximo 100 caracteres</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono</mat-label>
+        <input matInput formControlName="phoneNumber" type="text" placeholder="Ej: 12345678">
+        <mat-error *ngIf="form.get('phoneNumber')?.hasError('required')">
+          El teléfono es requerido
+        </mat-error>
+        <mat-error *ngIf="form.get('phoneNumber')?.hasError('pattern')">
+          El número de teléfono debe tener exactamente 8 dígitos
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-section">
+      <div class="section-header">
+        <h3>Credenciales Educativas</h3>
+        <button
+          type="button"
+          mat-raised-button
+          color="primary"
+          (click)="agregarDetalle()"
+          [disabled]="modo === 'ver'">
+          <mat-icon>add</mat-icon>
+          Nuevo
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" class="detalles-table">
+
+          <ng-container matColumnDef="tipo">
+            <th mat-header-cell *matHeaderCellDef>Tipo</th>
+            <td mat-cell *matCellDef="let element">
+              {{ obtenerTipo(element.type) }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="organizacion">
+            <th mat-header-cell *matHeaderCellDef>Organización</th>
+            <td mat-cell *matCellDef="let element">{{ element.organization }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="credencial">
+            <th mat-header-cell *matHeaderCellDef>Credencial</th>
+            <td mat-cell *matCellDef="let element">{{ element.acquiredCredential }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="año">
+            <th mat-header-cell *matHeaderCellDef>Año</th>
+            <td mat-cell *matCellDef="let element">{{ element.year }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let element; let i = index">
+              <button
+                type="button"
+                mat-icon-button
+                color="primary"
+                (click)="editarDetalle(i)"
+                [disabled]="modo === 'ver'">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                type="button"
+                mat-icon-button
+                color="warn"
+                (click)="eliminarDetalle(i)"
+                [disabled]="modo === 'ver'">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </div>
+  </form>
+
+    <div class="form-actions">
+    <button
+      type="button"
+      mat-button
+      (click)="cancelar()"
+      *ngIf="modo !== 'ver'">
+      Cancelar
+    </button>
+    <button
+      type="button"
+      mat-raised-button
+      [color]="modo === 'ver' ? 'accent' : 'primary'"
+      (click)="modo === 'ver' ? cancelar() : guardar()"
+      [disabled]="modo !== 'ver' && !detalles.length">
+      {{ modo === 'ver' ? 'Cerrar' : 'Guardar' }}
+    </button>
+  </div>
+</div>

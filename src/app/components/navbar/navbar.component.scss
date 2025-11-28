@@ -1,0 +1,24 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  text-align: center;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  .username {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  button {
+    font-size: 12px;
+  }
+}
